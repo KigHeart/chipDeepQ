@@ -6,91 +6,62 @@ ChipDeepQ-P7 investigates a seven-dimensional photonic qudit processor using tim
 
 > **Status:** research and simulation baseline. This repository does not claim a fabricated processor, a qualified foundry PDK, or demonstrated fault tolerance.
 
-## Engineering principles
+## Rev 1.0 design centre
 
-1. No geometry is fabrication-ready until tied to a named PDK revision and validated by simulation.
-2. Every simulation records assumptions, units, solver/version, input parameters, and outputs.
-3. Device performance is measured end-to-end as well as component-by-component.
-4. Measured noise and loss—not idealized assumptions—must drive error-correction analysis.
-5. Fault tolerance is claimed only after logical error suppression is experimentally demonstrated.
+- Qudit dimension: d = 7; seven temporal modes.
+- Time-bin spacing: 1 ns; pulse FWHM: 150 ps.
+- Clock jitter: 15 ps RMS; detector jitter: 90 ps FWHM.
+- Optical centre: 785 nm; SiN core: 400 nm thick × 800 nm wide.
+- SiO2 lower cladding: 3 um; TFLN film: 400 nm.
+- Bend radius: 100 um; nominal routing length: 3.5 cm; modulator length: 6 mm.
 
-## Current baseline
+These are snapshot design inputs, not foundry-qualified dimensions or measured performance.
 
-- Computational dimension: prime qudit dimension d = 7.
-- Encoding candidate: seven temporal modes of a single photon.
-- Rev 1.0 snapshot: 1 ns bins, 150 ps pulses, 15 ps RMS clock jitter, 90 ps FWHM detector jitter.
-- Rev 1.0 optical centre: 785 nm; 400 nm SiN core; 800 nm width; 3 um SiO2 cladding; 400 nm TFLN film; 100 um bend radius.
-- Passive platform candidate: SiN.
-- Active platform candidate: thin-film lithium niobate (TFLN).
-- Detector candidate: room-temperature silicon SPAD; detector efficiency and noise remain open requirements.
-- Computation candidate: measurement-based photonic computation with a native-qudit fusion research track and a qubit-subspace benchmark.
+## Implemented tools
 
-These are architecture choices and starting assumptions, not foundry-qualified specifications. The Rev 1.0 snapshot is preserved in `configs/tds001_rev1_snapshot.json`; its arithmetic audit and unresolved inconsistencies are documented in [the Rev 1.0 integration note](docs/tds001-rev1-integration.md).
+| Command | Function |
+|---|---|
+| `python -m chipdeepq.snapshot` | Audits Rev 1.0 delay, loss accounting and detector scenarios |
+| `python -m chipdeepq.design_sweep` | Generates a 5,265-row 780–850 nm SiN geometry/process-corner CSV |
+| `python -m chipdeepq.two_qudit` | Runs a d=7 two-qudit density-matrix noise model |
+| `python -m chipdeepq.qec` | Runs a seeded d-ary repetition-code benchmark with located erasures |
 
-## Repository map
-
-```
-docs/
-  TDS-001.md
-  requirements.csv
-  process-assumptions.md
-  simulation-plan.md
-  tds001-rev1-integration.md
-chipdeepq/
-  qudit.py
-  optics.py
-  budgets.py
-  snapshot.py                Rev 1.0 snapshot arithmetic audit
-configs/
-  baseline.json              Earlier provisional inputs
-  tds001_rev1_snapshot.json  Frozen Rev 1.0 snapshot
-tests/
-  test_*.py
-```
-
-## Quick start
-
-Python 3.11 or later is recommended.
+Install and test:
 
 ```bash
-python -m venv .venv
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
-# Linux/macOS
-source .venv/bin/activate
-
 python -m pip install -e ".[dev]"
 pytest
 python -m chipdeepq.cli --config configs/baseline.json
 python -m chipdeepq.snapshot
+python -m chipdeepq.design_sweep
+python -m chipdeepq.two_qudit
+python -m chipdeepq.qec
 ```
 
-The snapshot audit recomputes the 1 ns delay length, listed optical-loss sum, path transmission, end-to-end detection probability and Gaussian timing-jitter combination. It flags the 0.159 dB unaccounted loss and the detector-efficiency mismatch. It does **not** rerun the electromagnetic, fusion, Bell-state or QEC simulations.
+## Important model boundaries
 
-## Simulation strategy
+- The 0.159 dB loss discrepancy is represented as an explicit unallocated
+  allowance. The accounting closes; the physical origin remains open.
+- The 18% end-to-end detector efficiency and 35% conditional two-qudit
+  scenario are kept separate. The detector configuration difference remains
+  open; the values are not averaged.
+- The geometry sweep generates process-corner geometries only. It does not
+  fabricate effective index, group index, dispersion, confinement, loss or
+  single-mode results. Those require a validated eigenmode solver and
+  wavelength-specific material data.
+- The two-qudit model is a declared phenomenological channel stack. It does
+  not yet model multiphoton contamination or dark-count post-selection.
+- The QEC benchmark is a d-ary repetition code for symbol/shift errors and
+  located erasures. It is not the source snapshot's Eq. 13, does not correct
+  arbitrary phase errors, and is not a fault-tolerance threshold result.
 
-The first layer provides analytical checks and reproducible numerical models. Subsequent layers will add:
+See [Rev 1.0 engineering models](docs/rev1-engineering-models.md),
+[PDK-001 assessment](docs/pdk001-assessment.md), and
+[the snapshot integration report](docs/tds001-rev1-integration.md).
 
-- eigenmode and waveguide cross-section solvers;
-- FDTD/FEM electromagnetic simulation;
-- coupler and Mach–Zehnder circuit models;
-- electro-optic electrode and RF models;
-- source, detector, and photon-statistics models;
-- density-matrix / quantum-channel simulations;
-- native d=7 fusion and fault-tolerance Monte Carlo studies.
+## Scientific acceptance rule
 
-Candidate tools include open-source solvers (for example Meep, MPB, gdsfactory and SAX) and commercial solvers where available. No tool is assumed installed or validated yet. Solver selection will be documented before geometry sign-off.
-
-## Design status
-
-See [TDS-001](docs/TDS-001.md), [requirements](docs/requirements.csv), [process assumptions](docs/process-assumptions.md), [simulation plan](docs/simulation-plan.md), and [Rev 1.0 snapshot audit](docs/tds001-rev1-integration.md).
-
-## Contributions
-
-Every design change should include:
-- a requirement ID;
-- a physical rationale;
-- parameter units and provenance;
-- simulation or measurement evidence;
-- tests and reproducibility information;
-- known limitations.
+No geometry is fabrication-ready until tied to a named PDK revision and
+validated by simulation and foundry DRC. No fault-tolerance claim is made
+without a specified code, noise model, decoder, repeated syndrome
+extraction and logical-error suppression evidence.
