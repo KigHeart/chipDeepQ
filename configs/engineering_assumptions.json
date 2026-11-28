@@ -1,0 +1,36 @@
+{
+  "document": "ChipDeepQ-P7 engineering reconciliation",
+  "revision": "0.1",
+  "sourceSnapshot": "configs/tds001_rev1_snapshot.json",
+  "opticalLossAccounting": {
+    "reportedTotalLossDb": 7.159,
+    "explicitlyListedTermsDb": 7.0,
+    "unallocatedAllowanceDb": 0.159,
+    "status": "accounting closes only after adding an explicit unallocated allowance; its physical source is OPEN and must not be represented as measured loss",
+    "requiredAction": "identify the missing component from measured or simulated component data, then replace the allowance with a named term or remove it"
+  },
+  "detectorScenarios": {
+    "endToEndOpticalBudget": {
+      "name": "Rev 1.0 end-to-end event budget",
+      "efficiency": 0.18,
+      "provenance": "explicit value in opticalLossBudget.inputs.detectorEfficiency"
+    },
+    "twoQuditNoiseModel": {
+      "name": "Rev 1.0 two-qudit conditional noise scenario",
+      "efficiency": 0.35,
+      "provenance": "derived from 1 - detectorInefficiencyPct/100, where detectorInefficiencyPct=65"
+    },
+    "relationship": "These are separate scenario assumptions in the source snapshot. They must not be averaged or silently substituted. The device/detector configuration responsible for the difference remains OPEN."
+  },
+  "electromagneticSweep": {
+    "wavelengthNm": [780, 785, 800, 825, 850],
+    "widthNm": {"start": 600, "stop": 1200, "step": 50},
+    "thicknessNm": {"start": 300, "stop": 500, "step": 25},
+    "widthCornerNm": [-10, 0, 10],
+    "thicknessCornerFraction": [-0.05, 0, 0.05],
+    "lowerCladdingUm": 3.0,
+    "upperCladdingUm": 1.5,
+    "provenance": "PDK-001 proposed ranges plus TDS-001 Rev 1.0 nominal geometry; no foundry-qualified process or optical material model is implied",
+    "solverStatus": "geometry matrix only; neff, ng, dispersion, confinement and loss require a validated eigenmode solver and sourced wavelength-specific material data"
+  }
+}
