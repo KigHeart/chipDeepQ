@@ -20,5 +20,10 @@ jobs:
       - run: python -m chipdeepq.cli --config configs/baseline.json
       - run: python -m chipdeepq.snapshot --snapshot configs/tds001_rev1_snapshot.json --engineering-assumptions configs/engineering_assumptions.json
       - run: python -m chipdeepq.design_sweep --output artifacts/sin_780_850nm_geometry_matrix.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chipdeepq-sin-geometry-matrix
+          path: artifacts/sin_780_850nm_geometry_matrix.csv
+          if-no-files-found: error
       - run: python -m chipdeepq.two_qudit
       - run: python -m chipdeepq.qec
