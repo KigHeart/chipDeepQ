@@ -1,0 +1,42 @@
+{
+  "schema_version": "0.1",
+  "design": "ChipDeepQ-P7",
+  "status": "provisional assumptions; not foundry-qualified",
+  "environment": {
+    "temperature_min_C": 20,
+    "temperature_max_C": 30
+  },
+  "qudit": {
+    "dimension": 7,
+    "encoding": "single-photon time-bin",
+    "basis_indices": [0, 1, 2, 3, 4, 5, 6]
+  },
+  "time_bin": {
+    "bin_spacing_s": 1e-9,
+    "pulse_intensity_fwhm_s": 1.5e-10,
+    "assumed_group_index": 2.0,
+    "clock_contribution_jitter_rms_s": 2e-11
+  },
+  "optical_candidates": {
+    "wavelength_m": 8.0e-7,
+    "sin_core_thickness_m": 4.0e-7,
+    "sin_width_m": 8.0e-7,
+    "sio2_lower_cladding_m": 3.0e-6,
+    "tfln_film_thickness_m": 4.0e-7,
+    "note": "Initial parameter sweep centre points only; dimensions require process selection and eigenmode/FDTD validation."
+  },
+  "illustrative_loss_budget": {
+    "losses_db": {
+      "input_coupling": 2.5,
+      "passive_routing": 0.5,
+      "active_modulation": 1.0,
+      "interferometer": 0.5,
+      "output_coupling": 2.5
+    },
+    "efficiencies": {
+      "source_heralding": 0.5,
+      "detector_efficiency": 0.5
+    },
+    "note": "Illustrative arithmetic only. Replace each value with measured or sourced data."
+  }
+}
