@@ -12,7 +12,7 @@ def test_explicit_loss_allowance_closes_accounting_without_claiming_measurement(
     assert reconciliation["component_sum_db"] == 7.0
     assert reconciliation["unallocated_allowance_db"] == 0.159
     assert reconciliation["accounted_total_db"] == 7.159
-    assert reconciliation["physical_origin_status"].startswith("OPEN")
+    assert "physical source is OPEN" in reconciliation["physical_origin_status"]
 
 
 def test_detector_efficiencies_are_separate_scenarios():
