@@ -26,20 +26,21 @@ def generate_geometry_matrix(config: dict[str, Any]) -> list[dict[str, Any]]:
     sweep = config["electromagneticSweep"]
     widths = _axis(sweep["widthNm"])
     thicknesses = _axis(sweep["thicknessNm"])
-    width_corners = sweep["widthCornerNm"]
-    thickness_corners = sweep["thicknessCornerFraction"]
     rows: list[dict[str, Any]] = []
 
     for wavelength, nominal_width, nominal_thickness in itertools.product(
         sweep["wavelengthNm"], widths, thicknesses
     ):
         for width_delta, thickness_fraction in itertools.product(
-            width_corners, thickness_corners
+            sweep["widthCornerNm"], sweep["thicknessCornerFraction"]
         ):
             actual_width = nominal_width + width_delta
             actual_thickness = nominal_thickness * (1.0 + thickness_fraction)
             if actual_width <= 0 or actual_thickness <= 0:
                 raise ValueError("process corner generated non-positive geometry")
+            in_proposed_window = (
+                600 <= actual_width <= 1200 and 300 <= actual_thickness <= 500
+            )
             rows.append({
                 "wavelength_nm": wavelength,
                 "nominal_width_nm": nominal_width,
@@ -50,6 +51,7 @@ def generate_geometry_matrix(config: dict[str, Any]) -> list[dict[str, Any]]:
                 "thickness_corner_fraction": thickness_fraction,
                 "lower_cladding_um": sweep["lowerCladdingUm"],
                 "upper_cladding_um": sweep["upperCladdingUm"],
+                "within_proposed_pdk_core_window": in_proposed_window,
                 "design_centre": "785 nm TDS-001 Rev 1.0; wavelength sweep 780–850 nm",
                 "solver_result": "NOT_RUN",
                 "material_model": "NOT_SPECIFIED",
@@ -75,8 +77,10 @@ def main() -> None:
     config = json.loads(args.config.read_text(encoding="utf-8"))
     rows = generate_geometry_matrix(config)
     write_matrix(rows, args.output)
+    outside = sum(not row["within_proposed_pdk_core_window"] for row in rows)
     print(json.dumps({
         "rows": len(rows),
+        "outside_proposed_core_window": outside,
         "output": str(args.output),
         "status": "geometry matrix generated; electromagnetic solver not run",
         "wavelengths_nm": sorted({row["wavelength_nm"] for row in rows}),
