@@ -1,0 +1,58 @@
+{
+  "schema_version": "0.1",
+  "source_document": "ChipDeepQ-P7 PDK-001 Rev 0.1, 2026-11-28",
+  "status": "proposed specification only; not a foundry-released PDK",
+  "candidate_baseline": "LIGENTEC AN350/AN800 SiN",
+  "candidate_active_integration": ["LIGENTEC heterogeneous TFLN", "LUQIA TFLN (roadmap; process details unavailable in source)"],
+  "wavelength_range_m": [7.8e-7, 8.5e-7],
+  "stack_ranges_m": {
+    "sio2_lower_cladding": [2.0e-6, 4.0e-6],
+    "sin_core_thickness": [3.0e-7, 5.0e-7],
+    "sio2_upper_cladding": [1.0e-6, 2.0e-6],
+    "tfln_film_thickness": [3.0e-7, 6.0e-7]
+  },
+  "geometry_rules_m": {
+    "sin_min_width": 6.0e-7,
+    "sin_min_spacing": 1.0e-6,
+    "sin_min_bend_radius": 5.0e-5,
+    "sin_min_edge_distance": 2.0e-5,
+    "tfln_min_ridge_width": 8.0e-7,
+    "tfln_sin_overlay_tolerance": 1.0e-7,
+    "metal_min_width": 2.0e-6,
+    "metal_min_spacing": 2.0e-6,
+    "metal_optical_mode_exclusion": 3.0e-6,
+    "spad_min_active_width": 5.0e-6,
+    "spad_min_active_height": 5.0e-6,
+    "spad_waveguide_alignment_tolerance": 2.0e-7,
+    "fibre_interface_min_width": 3.0e-6,
+    "dicing_street_width": 1.0e-4
+  },
+  "gds_layers": {
+    "sin_core": [1, 0],
+    "sin_slab": [2, 0],
+    "tfln_region": [3, 0],
+    "tfln_ridge": [4, 0],
+    "metal_1": [5, 0],
+    "via": [6, 0],
+    "spad_active": [7, 0],
+    "spad_contact": [8, 0],
+    "fibre_interface": [9, 0],
+    "test_structures": [10, 0],
+    "dicing": [11, 0]
+  },
+  "device_targets_not_guaranteed": {
+    "sin_propagation_loss_db_per_cm_max": 0.5,
+    "bend_loss_db_per_90deg_max": 0.01,
+    "bend_radius_min_m": 5.0e-5,
+    "tfln_phase_range_rad_min": 6.283185307179586,
+    "tfln_phase_resolution_rad_max": 0.02,
+    "tfln_extinction_db_min": 20,
+    "tfln_insertion_loss_db_max": 1.0,
+    "tfln_bandwidth_hz_min": 1.0e10,
+    "spad_temperature_C": [20, 30],
+    "spad_efficiency_demonstrated_percent_lower_bound": 6,
+    "spad_efficiency_stretch_target_percent": 50,
+    "spad_jitter_fwhm_s_max": 1.0e-10
+  },
+  "evidence_warning": "Ranges, design rules and targets are transcribed from a proposed specification. They are not verified foundry design rules or guaranteed process capabilities."
+}
