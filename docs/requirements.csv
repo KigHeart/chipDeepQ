@@ -1,0 +1,23 @@
+id,subsystem,requirement,initial_target_or_rule,verification,evidence_status
+SYS-001,System,Ambient operating temperature,20-30 degC,Environmental test,Design target
+QUD-001,Qudit,Computational dimension,7 coherent temporal modes,State tomography,Design target
+QUD-002,Qudit,State normalization,Sum_j |alpha_j|^2 = 1,Numerical and experimental tomography,Mathematical requirement
+TIM-001,Timing,Nominal bin spacing,1 ns provisional,Time-tag histogram,Simulation input
+TIM-002,Timing,Pulse intensity FWHM,150 ps provisional,Autocorrelation or calibrated waveform,Simulation input
+TIM-003,Timing,Clock/control jitter,20 ps RMS provisional,Timing analyzer,Design target
+PIC-001,Passive PIC,Platform,SiN candidate,Foundry PDK review,Unselected
+PIC-002,Active PIC,Platform,TFLN candidate,Process and RF qualification,Unselected
+PIC-003,Waveguide geometry,Dimensions,Parameterized until PDK selected,Mode solver and fabrication rules,Open
+PIC-004,Couplers,Coupling ratio and bandwidth,Derived from circuit synthesis and EM simulation,FDTD/FEM plus test structures,Open
+EO-001,Modulator,Phase range,At least 2pi target,Optical phase calibration,Design target
+EO-002,Modulator,Extinction ratio,20 dB target,Optical power measurement,Design target
+SRC-001,Source,Photon source,Heralded SPDC/SFWM comparison,Source characterization,Open
+SRC-002,Source,Indistinguishability,90 percent prototype target,Hong-Ou-Mandel test,Design target
+DET-001,Detector,Operating temperature,20-30 degC,Environmental test,Requirement
+DET-002,Detector,Detection efficiency,Measure end-to-end; target >=50 percent,Calibrated photon counting,Open
+DET-003,Detector,Timing jitter,Target <=100 ps FWHM,Timing characterization,Design target
+FT-001,Fault tolerance,Noise model,Measured component-resolved noise,Characterization and model fitting,Open
+FT-002,Fault tolerance,Threshold,Derive for selected P7 code and fusion model,Monte Carlo threshold study,Open
+FT-003,Fault tolerance,Logical suppression,Logical error decreases with increasing code distance,Repeated syndrome experiments,Unproven
+FAB-001,Fabrication,PDK mapping,Named foundry and PDK revision required,PDK audit,Open
+FAB-002,Fabrication,Mask release,No release before EM and tolerance sign-off,Independent design review,Release gate
