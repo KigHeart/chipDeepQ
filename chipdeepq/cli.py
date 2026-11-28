@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import argparse
 import json
+
+import numpy as np
 from pathlib import Path
 
 from .budgets import end_to_end_probability
@@ -18,10 +20,10 @@ def run(config_path: Path) -> dict:
     return {
         "dimension": D,
         "fourier_unitary_error_frobenius": float(
-            __import__("numpy").linalg.norm(fourier() @ fourier().conj().T - __import__("numpy").eye(D))
+            np.linalg.norm(fourier() @ fourier().conj().T - np.eye(D))
         ),
         "pauli_commutation_error_frobenius": float(
-            __import__("numpy").linalg.norm(phase() @ shift() - __import__("numpy").exp(2j * __import__("numpy").pi / D) * shift() @ phase())
+            np.linalg.norm(phase() @ shift() - np.exp(2j * np.pi / D) * shift() @ phase())
         ),
         "nominal_delay_length_m": delay_length(
             timing["bin_spacing_s"], timing["assumed_group_index"]
