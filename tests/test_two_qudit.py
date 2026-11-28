@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from chipdeepq.two_qudit import (
     bell_state,
