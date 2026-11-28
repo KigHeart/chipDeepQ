@@ -18,3 +18,4 @@ jobs:
       - run: python -m pip install -e ".[dev]"
       - run: pytest
       - run: python -m chipdeepq.cli --config configs/baseline.json
+      - run: python -m chipdeepq.snapshot --snapshot configs/tds001_rev1_snapshot.json
