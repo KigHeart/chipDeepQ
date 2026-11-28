@@ -18,32 +18,34 @@ ChipDeepQ-P7 investigates a seven-dimensional photonic qudit processor using tim
 
 - Computational dimension: prime qudit dimension d = 7.
 - Encoding candidate: seven temporal modes of a single photon.
-- Nominal simulation timing: 1 ns bin spacing; 100–200 ps pulse FWHM (provisional).
+- Rev 1.0 snapshot: 1 ns bins, 150 ps pulses, 15 ps RMS clock jitter, 90 ps FWHM detector jitter.
+- Rev 1.0 optical centre: 785 nm; 400 nm SiN core; 800 nm width; 3 um SiO2 cladding; 400 nm TFLN film; 100 um bend radius.
 - Passive platform candidate: SiN.
 - Active platform candidate: thin-film lithium niobate (TFLN).
 - Detector candidate: room-temperature silicon SPAD; detector efficiency and noise remain open requirements.
 - Computation candidate: measurement-based photonic computation with a native-qudit fusion research track and a qubit-subspace benchmark.
 
-These are architecture choices and starting assumptions, not foundry-qualified specifications.
+These are architecture choices and starting assumptions, not foundry-qualified specifications. The Rev 1.0 snapshot is preserved in `configs/tds001_rev1_snapshot.json`; its arithmetic audit and unresolved inconsistencies are documented in [the Rev 1.0 integration note](docs/tds001-rev1-integration.md).
 
 ## Repository map
 
 ```
 docs/
-  TDS-001.md                 System technical design specification
-  requirements.csv           Traceable engineering requirements
-  process-assumptions.md     PDK and material assumptions / unknowns
-  simulation-plan.md         Simulation and validation programme
+  TDS-001.md
+  requirements.csv
+  process-assumptions.md
+  simulation-plan.md
+  tds001-rev1-integration.md
 chipdeepq/
-  qudit.py                   d=7 operators and state utilities
-  optics.py                  Time-bin and optical-loss calculations
-  budgets.py                 End-to-end probability / loss accounting
+  qudit.py
+  optics.py
+  budgets.py
+  snapshot.py                Rev 1.0 snapshot arithmetic audit
 configs/
-  baseline.json              Versioned provisional simulation inputs
+  baseline.json              Earlier provisional inputs
+  tds001_rev1_snapshot.json  Frozen Rev 1.0 snapshot
 tests/
-  test_qudit.py
-  test_optics.py
-  test_budgets.py
+  test_*.py
 ```
 
 ## Quick start
@@ -60,7 +62,10 @@ source .venv/bin/activate
 python -m pip install -e ".[dev]"
 pytest
 python -m chipdeepq.cli --config configs/baseline.json
+python -m chipdeepq.snapshot
 ```
+
+The snapshot audit recomputes the 1 ns delay length, listed optical-loss sum, path transmission, end-to-end detection probability and Gaussian timing-jitter combination. It flags the 0.159 dB unaccounted loss and the detector-efficiency mismatch. It does **not** rerun the electromagnetic, fusion, Bell-state or QEC simulations.
 
 ## Simulation strategy
 
@@ -78,7 +83,7 @@ Candidate tools include open-source solvers (for example Meep, MPB, gdsfactory a
 
 ## Design status
 
-See [TDS-001](docs/TDS-001.md), [requirements](docs/requirements.csv), [process assumptions](docs/process-assumptions.md), and [simulation plan](docs/simulation-plan.md).
+See [TDS-001](docs/TDS-001.md), [requirements](docs/requirements.csv), [process assumptions](docs/process-assumptions.md), [simulation plan](docs/simulation-plan.md), and [Rev 1.0 snapshot audit](docs/tds001-rev1-integration.md).
 
 ## Contributions
 
@@ -89,4 +94,3 @@ Every design change should include:
 - simulation or measurement evidence;
 - tests and reproducibility information;
 - known limitations.
-
