@@ -16,6 +16,9 @@ dev = ["pytest>=8.0", "ruff>=0.5"]
 [project.scripts]
 chipdeepq = "chipdeepq.cli:main"
 chipdeepq-snapshot = "chipdeepq.snapshot:main"
+chipdeepq-sweep = "chipdeepq.design_sweep:main"
+chipdeepq-two-qudit = "chipdeepq.two_qudit:main"
+chipdeepq-qec = "chipdeepq.qec:main"
 
 [tool.setuptools.packages.find]
 include = ["chipdeepq*"]
