@@ -14,3 +14,5 @@ def test_geometry_matrix_covers_wavelength_and_process_corners():
     assert min(row["actual_thickness_nm"] for row in rows) == 285
     assert max(row["actual_thickness_nm"] for row in rows) == 525
     assert all(row["solver_result"] == "NOT_RUN" for row in rows)
+    assert any(not row["within_proposed_pdk_core_window"] for row in rows)
+    assert any(row["within_proposed_pdk_core_window"] for row in rows)
