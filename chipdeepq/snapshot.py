@@ -90,10 +90,11 @@ def audit_snapshot(
 
     return {
         "document": snapshot.get("document"),
-        "status": "snapshot arithmetic audit; no device or QEC simulation rerun",
+        "status": "snapshot audit; no device or QEC simulation rerun",
         "derived": {
             "delay1NsMm_recomputed": round(delay_mm, 4),
             "listedOpticalLossDb_recomputed": round(component_sum_db, 4),
+            "unaccountedOpticalLossDb": round(optical["totalPathLossDb"] - component_sum_db, 4),
             "unaccountedOpticalLossDb_before_allowance": round(
                 optical["totalPathLossDb"] - component_sum_db, 4
             ),
