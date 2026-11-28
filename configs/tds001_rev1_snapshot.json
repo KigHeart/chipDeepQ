@@ -1,0 +1,102 @@
+{
+  "document": "ChipDeepQ-P7 TDS-001 Rev 1.0 Design & Simulation Snapshot",
+  "exportedAt": "2026-11-28T09:57:15.688Z",
+  "timingAndEncoding": {
+    "binSpacingNs": 1,
+    "pulseFwhmPs": 150,
+    "clockJitterPsRms": 15,
+    "detectorJitterPsFwhm": 90,
+    "phaseNoiseRadRms": 0.05,
+    "binLossGradientDb": 0.08,
+    "compensateModeLoss": true
+  },
+  "waveguideAndTfln": {
+    "wavelengthNm": 785,
+    "sinThicknessNm": 400,
+    "sinWidthNm": 800,
+    "sio2CladdingUm": 3,
+    "tflnThicknessNm": 400,
+    "bendRadiusUm": 100,
+    "routingLengthCm": 3.5,
+    "modulatorLengthMm": 6,
+    "electrodeGapUm": 5,
+    "dacBits": 12,
+    "vDriveMax": 6
+  },
+  "opticalLossBudget": {
+    "inputs": {
+      "inputCouplingDb": 2.5,
+      "passiveRoutingDbPerCm": 0.1,
+      "tflnTransitionDb": 0.15,
+      "activeModulationDb": 1,
+      "interferometerDb": 0.5,
+      "outputCouplingDb": 2.5,
+      "sourceHeraldingProb": 0.5,
+      "detectorEfficiency": 0.18
+    },
+    "nGroup": 2.1362,
+    "delay1NsMm": 140.34,
+    "vPiVolts": 1.41,
+    "totalPathLossDb": 7.159,
+    "etaPath": 0.1924,
+    "endToEndPdet": 0.0173
+  },
+  "twoQuditAndNoise": {
+    "inputs": {
+      "preChipLossDb": 0,
+      "waveguideLossDb": 1.2,
+      "couplingLossDb": 3.5,
+      "detectorInefficiencyPct": 65,
+      "temporalMisidentificationPct": 0.4,
+      "phaseNoiseRadRms": 0.125,
+      "amplitudeErrorPct": 2.4,
+      "photonIndistinguishability": 0.95,
+      "multiPhotonG2": 0.045,
+      "imperfectFusionErrorPct": 1.8,
+      "detectorDarkCountProb": 0.0005,
+      "feedForwardErrorPct": 0.6
+    },
+    "homVisibility": 0.8978,
+    "bellFidelityPhi7": 0.854,
+    "entanglementWitnessW": -0.7111
+  },
+  "qecThresholds": {
+    "inputs": {
+      "erasureRatePct": 2.2,
+      "pauliErrorRatePct": 0.55,
+      "shotsPerDistance": 4000,
+      "seed": 701
+    },
+    "passesAcceptanceEq13LossAware": true,
+    "points": [
+      {
+        "distance": 3,
+        "lossAwareP7": 0.0029430229260204084,
+        "generalNoiseP7": 0.0019067453203124997,
+        "qubitSubspace": 0.0018741671899554315,
+        "photonsPerLogicalQudit": 54
+      },
+      {
+        "distance": 5,
+        "lossAwareP7": 0.00036472114545681487,
+        "generalNoiseP7": 0.000557829812809082,
+        "qubitSubspace": 0.0005557831663967359,
+        "photonsPerLogicalQudit": 150
+      },
+      {
+        "distance": 7,
+        "lossAwareP7": 0.00008901522647166216,
+        "generalNoiseP7": 0.00028106778501141625,
+        "qubitSubspace": 0.00026564916445775635,
+        "photonsPerLogicalQudit": 294
+      },
+      {
+        "distance": 9,
+        "lossAwareP7": 0.00008765596009611894,
+        "generalNoiseP7": 0.00011688740568472551,
+        "qubitSubspace": 0.00026279470506911556,
+        "photonsPerLogicalQudit": 486
+      }
+    ]
+  }
+}
